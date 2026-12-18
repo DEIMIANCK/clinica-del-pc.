@@ -1,0 +1,11 @@
+V.users=()=>`<h2>Usuarios</h2><button class="btn p" onclick="usForm()">+ Crear usuario</button><div class="card tw"><table><tr><th>Nombre<th>Usuario<th>Rol<th>Estado<th></tr>${DB.users.map(u=>`<tr><td>${esc(u.name)}<td>${esc(u.user)}<td>${ROLE[u.role]}<td>${u.active?'Activo':'Inactivo'}<td><button class="btn s" onclick="usForm('${u.id}')">Editar</button> <button class="btn s" onclick="usTog('${u.id}')">${u.active?'Desactivar':'Activar'}</button></tr>`).join('')}</table></div>`;
+function usForm(id){const u=id?usr(id):{};modal(id?'Editar usuario':'Crear usuario',`<input id="un" maxlength="80" placeholder="Nombre *" value="${esc(u.name)}"><input id="uu" maxlength="20" placeholder="Usuario *" value="${esc(u.user)}"><input id="up" type="password" maxlength="64" placeholder="${id?'Nueva contraseña (vacío = mantener)':'Contraseña * (mínimo 8 caracteres)'}"><select id="ur">${Object.keys(ROLE).map(r=>`<option value="${r}" ${r===u.role?'selected':''}>${ROLE[r]}</option>`).join('')}</select><div id="qre" class="err"></div><div class="row"><button class="btn" onclick="closeM()">Cancelar</button><button class="btn p" onclick="usSave('${id||''}')">Guardar</button></div>`);}
+async function usSave(id){const v=k=>$('#'+k).value.trim(),nid=id||uid('u'),pass=$('#up').value;
+ const o={name:cut(v('un'),80),user:cut(v('uu'),20),role:v('ur')};
+ if(!o.name||!o.user)return err('Complete nombre y usuario.');if(!/^[A-Za-z0-9._-]{3,20}$/.test(o.user))return err('El usuario debe tener entre 3 y 20 caracteres (letras, números, punto, guion o guion bajo).');
+ if(!ROLE[o.role])return err('Seleccione un rol válido.');if(DB.users.some(u=>u.user===o.user&&u.id!==nid))return err('Ese nombre de usuario ya existe.');
+ if(pass&&pass.length<8)return err('La contraseña debe tener al menos 8 caracteres.');if(!id&&!pass)return err('Defina una contraseña inicial.');
+ if(pass)o.pass=await hashPass(pass);
+ if(id)Object.assign(usr(id),o);else DB.users.push({id:nid,active:true,...o});
+ audit(id?'Usuario editado':'Usuario creado',o.user);save();closeM();refresh();toast('Usuario guardado');}
+function usTog(id){if(id===ME.id)return toast('No puede desactivar su propia cuenta','e');const u=usr(id);u.active=!u.active;audit(u.active?'Cuenta activada':'Cuenta desactivada',u.user);save();refresh();toast(u.active?'Cuenta activada':'Cuenta desactivada');}
