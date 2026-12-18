@@ -7,8 +7,7 @@ También funciona con doble clic en `index.html`, con `Abrir-Clinica-del-PC.bat`
 
 Clave de prueba `1234`: `admin`, `recepcion`, `tecnico`, `tecnico2`. Es una autenticación simulada en el navegador: las contraseñas se guardan con SHA-256 + sal por usuario, pero **no se debe usar el prototipo con datos reales**.
 
-## Flujo cubierto (Guía de Trabajo Nº 3)
-
+## Flujo 
 QR → propietario (con o sin autorización) → equipos (varios por propietario) → recepción (RUT validado, ficha y prueba inicial) → atenciones (checklist, observaciones, resguardo legal y prueba final) → entrega (coordinación, intentos, prueba conjunta, retiro por tercero) → encuesta → historial. El administrador puede restaurar los datos de prueba desde el menú.
 
 ## Mejoras de esta versión
