@@ -1,9 +1,0 @@
-const CHK={'Mantención física':['Inspección física del equipo','Limpieza externa','Limpieza interna','Revisión de ventiladores','Revisión de componentes','Verificación de conexiones','Comprobación de funcionamiento'],'Mantención lógica':['Revisión del sistema operativo','Análisis de rendimiento','Revisión de programas instalados','Análisis de posibles problemas de software','Revisión de actualizaciones','Comprobación del funcionamiento'],'Formateo':['Verificación del estado del almacenamiento','Respaldo de información (si corresponde)','Preparación del proceso','Instalación del sistema operativo','Instalación de controladores','Configuración inicial','Verificación del funcionamiento']};
-const TESTS=['Equipo enciende correctamente','Pantalla funciona','Teclado funciona','Touchpad o mouse funciona','Puertos funcionan','Otros componentes'];
-const RES=['Pendiente','Completado','No realizado','No aplica'],RC={'Pendiente':'r0','Completado':'r1','No realizado':'r2','No aplica':'r3'},CATS=['Diagnóstico','Hardware','Software','Temperatura','Almacenamiento','Conectividad','Otros'];
-const secs=t=>[...t.services.map(s=>({id:s,tipo:'predeterminado',nombre:s,tareas:CHK[s].map((x,i)=>({k:s+'|'+i,x,d:'',opt:x.includes('si corresponde')}))})),...(t.extra||[]).map(c=>({id:c.id,tipo:c.tipo,nombre:c.nombre,tareas:c.tareas.map(a=>({k:a.id,x:a.nombre,d:a.desc,opt:!a.obl}))}))];
-const items=t=>secs(t).flatMap(c=>c.tareas.map(a=>({...a,s:c.nombre,sec:c.id})));
-const resOf=(t,k)=>(t.res&&t.res[k])||{r:t.checklist&&t.checklist[k]?'Completado':'Pendiente',o:''};
-const blocks=(t,i)=>{if(i.opt)return false;const x=resOf(t,i.k);return x.r==='Pendiente'||x.r==='No realizado'||(x.r==='No aplica'&&!x.o.trim());};
-const pending=t=>items(t).filter(i=>blocks(t,i));
-const pct=(t,L)=>L.length?Math.round(L.filter(a=>['Completado','No aplica'].includes(resOf(t,a.k).r)).length/L.length*100):100;
