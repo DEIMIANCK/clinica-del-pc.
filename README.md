@@ -35,7 +35,7 @@ Esta versión fue verificada en Edge headless recorriendo esos flujos: sin error
 
 El prototipo cubre los requerimientos funcionales mínimos (a–e) y documenta los sistemas críticos y su protección (f). La nube y los respaldos automáticos siguen siendo propuestas de la sección de despliegue: esta versión funciona sin conexión y con una base por navegador.
 
-## Versión 1.2.0 · Correcciones tras el testeo (Guía N°4)
+## Versión 1.2.0 · Correcciones tras el testeo 
 - H1: sesión con token aleatorio y expiración por 30 minutos de inactividad.
 - H2: bloqueo de 5 minutos tras 5 intentos fallidos de inicio de sesión.
 - H3: contraseñas con PBKDF2-SHA-256 (100.000 iteraciones, sal aleatoria); los hashes antiguos se actualizan al ingresar.
